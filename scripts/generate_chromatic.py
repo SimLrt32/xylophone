@@ -20,6 +20,6 @@ def main(instrument, start_octave, num_octave):
 
 if __name__ == "__main__":
     instrument = sys.argv[1] if len(sys.argv) > 1 else "xylo"
-    start_octave = sys.argv[2] if len(sys.argv) > 2 else 4
-    num_octave = sys.argv[2] if len(sys.argv) > 2 else 3
+    start_octave = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    num_octave = int(sys.argv[3]) if len(sys.argv) > 2 else 3
     main(instrument, start_octave, num_octave)

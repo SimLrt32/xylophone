@@ -95,7 +95,7 @@ def segment(y, sr, folder_path, hop_length=256):
     """
 
     onset_env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=hop_length)
-    onset_frames = librosa.onset.onset_detect(onset_envelope=onset_env, sr=sr, hop_length=hop_length, delta=0.2)
+    onset_frames = librosa.onset.onset_detect(onset_envelope=onset_env, sr=sr, hop_length=hop_length, delta=0.3)
     samples_onset = librosa.frames_to_samples(onset_frames, hop_length=hop_length)
 
     offset = 1000
@@ -106,7 +106,7 @@ def segment(y, sr, folder_path, hop_length=256):
         if i + 1 < len(samples_onset):
             end_sample = samples_onset[i+1] - offset
         else:
-            end_sample = samples_onset[i] + 8*offset
+            end_sample = samples_onset[i] + 18*offset
 
         note = y[start_sample:end_sample]
 
