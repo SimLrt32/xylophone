@@ -74,7 +74,7 @@ def fundamental_freq(y, sr):
     return fundamental_hz, note_name
 
 
-def segment(y, sr, hop_length=256):
+def segment(y, sr, folder_path, hop_length=256):
     """
     This function segments a signal y in different notes
     
@@ -86,18 +86,19 @@ def segment(y, sr, hop_length=256):
     sr : int
         Sample rate of the signal
 
+    folder_path : str or Path
+        Path of the folder which will contain the segmented raw notes
+
     hop_length : int
         Hop length for STFT
     
     """
 
-    folder_path = pathlib.Path("D:/Documents/M1_MISTRE/Algorithmique_et_Python/TPMusique/xylophone/files/raw_notes")
-
     onset_env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=hop_length)
     onset_frames = librosa.onset.onset_detect(onset_envelope=onset_env, sr=sr, hop_length=hop_length, delta=0.2)
     samples_onset = librosa.frames_to_samples(onset_frames, hop_length=hop_length)
 
-    offset = 2000
+    offset = 1000
 
     for i in range(len(samples_onset)):
 
@@ -171,12 +172,18 @@ def build_list_target_notes(start_octave=4, num_octaves=3):
     return notes
 
 
-def generate_chromatic_set(start_octave=4, num_octaves=3, target_sr=22050, target_peak=1.0):
+def generate_chromatic_set(input_folder_path, output_folder_path, start_octave=4, num_octaves=3, target_sr=22050, target_peak=1.0):
     """
     This function returns the list with all chromatics notes for num_octaves from start_octave
     
     Parameters
     ----------
+    input_folder_path : str or Path
+            Path of the folder which contains the segmented raw notes
+
+    output_folder_path : str or Path
+            Path of the folder which will contain the full chromatic notes
+
     start_octave : int
         Lowest octave that will be in the list
     
@@ -190,9 +197,6 @@ def generate_chromatic_set(start_octave=4, num_octaves=3, target_sr=22050, targe
         The absolute maximum of the normalized signal will be equal to this value
     
     """
-
-    input_folder_path = pathlib.Path("D:/Documents/M1_MISTRE/Algorithmique_et_Python/TPMusique/xylophone/files/raw_notes")
-    output_folder_path = pathlib.Path("D:/Documents/M1_MISTRE/Algorithmique_et_Python/TPMusique/xylophone/files/generated_notes")
 
     sources = {}
     for wav_file in input_folder_path.glob("*.wav"):
